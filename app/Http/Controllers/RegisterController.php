@@ -19,7 +19,7 @@ class RegisterController extends BaseController
         ]);
 
         if ($validator->fails()) {
-            return $this->errorSend('Validation Fail', $validator->errors(), 422);
+            return $this->errorSend('Validation Fail', $validator->errors());
         }
 
         $user = User::create([
@@ -49,12 +49,12 @@ class RegisterController extends BaseController
         ]);
 
         if ($validator->fails()) {
-            return $this->errorSend('Validation failed', $validator->errors(), 422);
+            return $this->errorSend('Validation failed', $validator->errors());
         }
 
         // Check login
         if (!Auth::attempt($request->only('email', 'password'))) {
-            return $this->errorSend('Login Failed', ['error' => 'Invalid Credential'], 401);
+            return $this->errorSend('Login Failed', ['error' => 'Invalid Credential']);
         }
 
         // Token create
